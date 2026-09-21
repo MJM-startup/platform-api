@@ -50,7 +50,10 @@ return [
     |
     */
 
-    'expiration' => null,
+
+    'expiration' => env('ACCESS_TOKEN_EXPIRATION_IN_MINUTES',15),
+    'refresh_token_ttl_days' => env('REFRESH_TOKEN_EXPIRATION_IN_DAYS',30),
+    'access_token_ttl_seconds' => env('ACCESS_TOKEN_TTL_SECONDS',900),
 
     /*
     |--------------------------------------------------------------------------
@@ -83,5 +86,10 @@ return [
         'encrypt_cookies' => EncryptCookies::class,
         'validate_csrf_token' => ValidateCsrfToken::class,
     ],
+    'cookie' => [
+        'name'=>env('REFRESH_TOKEN_COOKIE_NAME','refresh_token'),
+        'same_site'=>env('REFRESH_TOKEN_COOKIE_SAME_SITE','lax'),
+        'secure'=>env('SESSION_SECURE_COOKIE',false),
+    ]
 
 ];
