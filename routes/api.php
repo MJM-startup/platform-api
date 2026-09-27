@@ -16,3 +16,9 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']);
 //refreshing the token
 Route::post('/refresh', [AuthController::class, 'refresh']);
+
+
+//Route for home page test only
+Route::get('/', function () {
+    return 'Home Page';
+});
