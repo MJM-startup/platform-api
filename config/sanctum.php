@@ -51,9 +51,9 @@ return [
     */
 
 
-    'expiration' => env('ACCESS_TOKEN_EXPIRATION_IN_MINUTES',15),
+    'expiration' => env('ACCESS_TOKEN_EXPIRATION_IN_MINUTES',1),
     'refresh_token_ttl_days' => env('REFRESH_TOKEN_EXPIRATION_IN_DAYS',30),
-    'access_token_ttl_seconds' => env('ACCESS_TOKEN_TTL_SECONDS',900),
+    'access_token_ttl_seconds' => env('ACCESS_TOKEN_TTL_SECONDS',60),
 
     /*
     |--------------------------------------------------------------------------

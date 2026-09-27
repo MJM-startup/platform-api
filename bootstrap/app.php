@@ -22,8 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
             if($request->is('api/')||$request->expectsJson()){
                 return response()->json([
                     'message' => 'Authentication Failed',
-                    'status' => $e->getCode()
-                ],$e->getCode());
+                    'status' => 401
+                ],401);
             }
         });
     })->create();

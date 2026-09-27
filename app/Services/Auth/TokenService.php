@@ -12,13 +12,14 @@ class TokenService
 {
     public function createAccessToken(User $user)
     {
-        return $user->createToken('auth_token_for' . $user->name, ['*'], now()->addMinutes(config('sanctum.expiration', 15)))->plainTextToken;
+        $userName = $user->name;
+        return $user->createToken('auth_token_for' . $userName, ['*'], now()->addMinutes(intval(config('sanctum.expiration',60))))->plainTextToken;
     }
     public function createRefreshToken(User $user, ?string $tokenFamily = null)
     {
         $token = Str::random(64);
         $tokenHash = hash('sha256', $token);
-        $expiresAt = now()->addDays(config('sanctum.refresh_token_ttl_days', 30));
+        $expiresAt = now()->addDays(intval(config('sanctum.refresh_token_ttl_days')));
         $refreshToken = RefreshToken::create([
             'user_id' => $user->id,
             'token_family' => $tokenFamily ?? Str::uuid()->toString(),
@@ -81,7 +82,7 @@ class TokenService
     }
     public function buildRefreshTokenCookie(string $refreshToken)
     {
-        $expiresAfter = (int) config('sanctum.refresh_token_ttl_days', 30);
+        $expiresAfter = (int) config('sanctum.refresh_token_ttl_days');
 
         $minutes = $expiresAfter * 24 * 60; // Convert days to minutes
         return cookie(
