@@ -5,7 +5,7 @@ on:
     branches: [ "Login_Demo" ]
   pull_request:
     branches: [ "Login_Demo" ]
-
+  workflow_dispatch:
 permissions:
   contents: read
 
